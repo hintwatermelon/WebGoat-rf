@@ -55,26 +55,23 @@ $(document).ready(function () {
 
 
 
-var html = '<li class="comment">' +
-    '<div class="pull-left">' +
-    '<img class="avatar" src="images/avatar1.png" alt="avatar"/>' +
-    '</div>' +
-    '<div class="comment-body">' +
-    '<div class="comment-heading">' +
-    '<h4 class="user">USER</h4>' +
-    '<h5 class="time">DATETIME</h5>' +
-    '</div>' +
-    '<p>COMMENT</p>' +
-    '</div>' +
-    '</li>';
-
 function getComments(field) {
     $.get("xxe/comments", function (result, status) {
         $(field).empty();
         for (var i = 0; i < result.length; i++) {
-            var comment = html.replace('USER', result[i].user);
-            comment = comment.replace('DATETIME', result[i].dateTime);
-            comment = comment.replace('COMMENT', result[i].text);
+            var comment = $('<li>', { class: 'comment' });
+            var pullLeft = $('<div>', { class: 'pull-left' });
+            var avatar = $('<img>', { class: 'avatar', src: 'images/avatar1.png', alt: 'avatar' });
+            var commentBody = $('<div>', { class: 'comment-body' });
+            var commentHeading = $('<div>', { class: 'comment-heading' });
+            var user = $('<h4>', { class: 'user' }).text(result[i].user);
+            var time = $('<h5>', { class: 'time' }).text(result[i].dateTime);
+            var text = $('<p>').text(result[i].text);
+
+            pullLeft.append(avatar);
+            commentHeading.append(user, time);
+            commentBody.append(commentHeading, text);
+            comment.append(pullLeft, commentBody);
             $(field).append(comment);
         }
 
