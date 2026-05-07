@@ -40,10 +40,24 @@ public class IDORIntegrationTest extends IntegrationTest {
   private void loginIDOR() {
 
     Map<String, Object> params = new HashMap<>();
-    params.put("username", "tom");
-    params.put("password", "cat");
+    params.put("username", requiredCredential("WEBGOAT_IDOR_USERNAME"));
+    params.put("password", requiredCredential("WEBGOAT_IDOR_PASSWORD"));
 
       checkAssignment(webGoatUrlConfig.url("IDOR/login"), params, true);
+  }
+
+  private String requiredCredential(String key) {
+    String value = System.getProperty(key);
+    if (value == null || value.isBlank()) {
+      value = System.getenv(key);
+    }
+    if (value == null || value.isBlank()) {
+      throw new IllegalStateException(
+          "Missing required IDOR credential: "
+              + key
+              + ". Set it as a JVM system property or environment variable.");
+    }
+    return value;
   }
 
   private void profile() {
